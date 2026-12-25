@@ -13,10 +13,12 @@ TEXT = (
     "bakery where we used to split the last cinnamon roll and I "
     "ordered two out of habit — yours is getting cold."
 )
+LIMIT = 240
 
 
 def main():
-    assert 1 <= len(TEXT) <= 240, len(TEXT)
+    assert 1 <= len(TEXT) <= LIMIT, len(TEXT)
+    assert TEXT.endswith(".") and TEXT.count(".") == 1
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(TEXT + "\n")
